@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Vehicles | Parking Slot Manager</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(135deg, #2C5364, #203A43, #0F2027);
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+    }
+    .navbar { background: rgba(0,0,0,0.3); }
+    .card {
+      border-radius: 15px;
+      background-color: #fff;
+      color: #333;
+      padding: 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-dark">
+  <div class="container-fluid">
+    <a class="btn btn-outline-light" th:href="@{/}">🏠 Back to Home</a>
+    <span class="navbar-text text-white fw-bold">Vehicle Management</span>
+  </div>
+</nav>
+
+<div class="container mt-5">
+  <div class="card">
+    <h2>Add Vehicle</h2>
+    <form th:action="@{/vehicles/add}" method="post" class="row g-3">
+      <div class="col-md-2"><input type="number" class="form-control" name="userId" placeholder="User ID" required></div>
+      <div class="col-md-3"><input class="form-control" name="licensePlate" placeholder="License Plate" required></div>
+      <div class="col-md-3"><input class="form-control" name="type" placeholder="Type (Car/Bike)"></div>
+      <div class="col-md-3"><input class="form-control" name="modelName" placeholder="Model"></div>
+      <div class="col-md-1"><button class="btn btn-dark w-100">Add</button></div>
+    </form>
+  </div>
+
+  <div class="card mt-4">
+    <h3>Registered Vehicles</h3>
+    <table class="table table-striped table-bordered">
+      <thead class="table-dark">
+        <tr><th>ID</th><th>User</th><th>Plate</th><th>Type</th><th>Model</th></tr>
+      </thead>
+      <tbody>
+        <tr th:each="v : ${vehicles}">
+          <td th:text="${v.vehicleId}"></td>
+          <td th:text="${v.owner.name}"></td>
+          <td th:text="${v.licensePlate}"></td>
+          <td th:text="${v.type}"></td>
+          <td th:text="${v.model}"></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+</body>
+</html>
+
+
